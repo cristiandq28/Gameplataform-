@@ -430,6 +430,44 @@ _data = {
 &"mix_animation": SubResource("Animation_np0y8")
 }
 
+[sub_resource type="Animation" id="Animation_e2g0x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(832, -70)]
+}
+
+[sub_resource type="Animation" id="Animation_eq4tq"]
+resource_name = "ascensor"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(832, -70), Vector2(832, -196)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5sdie"]
+_data = {
+&"RESET": SubResource("Animation_e2g0x"),
+&"ascensor": SubResource("Animation_eq4tq")
+}
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8hrwj"]
 distance = -99.0
 
@@ -497,6 +535,13 @@ position = Vector2(145, 90)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="groupPlataform/plataformGreen4" unique_id=1090020689]
 libraries/ = SubResource("AnimationLibrary_e2g0x")
 autoplay = &"mix_animation"
+
+[node name="plataformGreen5" parent="groupPlataform" unique_id=1564875282 instance=ExtResource("4_e1ups")]
+position = Vector2(832, -70)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="groupPlataform/plataformGreen5" unique_id=1265845045]
+libraries/ = SubResource("AnimationLibrary_5sdie")
+autoplay = &"ascensor"
 
 [node name="zoneKill" parent="." unique_id=1464658721 instance=ExtResource("5_q2xte")]
 
